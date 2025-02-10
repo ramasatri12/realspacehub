@@ -3,8 +3,7 @@
 namespace App\Repositories;
 use App\Models\BoardingHouse;
 use App\Interfaces\BoardingHouseRepositoryInterface;
-use Filament\Forms\Components\Builder;
-
+use Illuminate\Database\Eloquent\Builder;
 
 class BoardingHouseRepository implements BoardingHouseRepositoryInterface {
 
@@ -37,13 +36,13 @@ class BoardingHouseRepository implements BoardingHouseRepositoryInterface {
     public function getBoardingHouseByCitySlug($slug) {
         return BoardingHouse::whereHas('city', function (Builder $query) use ($slug) {
             $query->where('slug', $slug);
-        });
+        })->get();
     }
 
     public function getBoardingHouseByCategorySlug($slug) {
         return BoardingHouse::whereHas('category', function (Builder $query) use ($slug) {
             $query->where('slug', $slug);
-        });
+        })->get();
 
     }
 
