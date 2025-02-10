@@ -99,13 +99,13 @@
             <a href="#">
                 <div class="flex items-center gap-2">
                     <span>See all</span>
-                    <img src="assets/images/icons/arrow-right.svg" class="w-6 h-6 flex shrink-0" alt="icon">
+                    <img src="{{ asset('assets/images/icons/arrow-right.svg') }}" class="w-6 h-6 flex shrink-0" alt="icon">
                 </div>
             </a>
         </div>
         <div class="grid grid-cols-2 gap-4">
             @foreach($cities as $city)
-            <a href="cities.html" class="card">
+            <a href="{{ route('city-show', $city->slug) }}" class="card">
                 <div
                     class="flex items-center rounded-[22px] p-[10px] gap-3 bg-white border border-white overflow-hidden hover:border-[#91BF77] transition-all duration-300">
                     <div
