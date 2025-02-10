@@ -29,7 +29,7 @@
                         </div>
                         <div class="flex flex-col gap-[2px]">
                             <h3 class="font-semibold">{{$cat->name}}</h3>
-                            <p class="text-sm text-ngekos-grey">1,304 Kos</p>
+                            <p class="text-sm text-ngekos-grey">{{ $cat->boardingHouses->count() }}</p>
                         </div>
                     </div>
                 </a>
@@ -81,7 +81,7 @@
                                     <p class="text-sm text-ngekos-grey">4 People</p>
                                 </div>
                                 <hr class="border-[#F1F2F6]">
-                                <p class="font-semibold text-lg text-ngekos-orange">Rp {{ $popboard->price }}<span
+                                <p class="font-semibold text-lg text-ngekos-orange">Rp {{ number_format($popboard->price, 0, ',', '.') }}<span
                                         class="text-sm text-ngekos-grey font-normal">/bulan</span></p>
                             </div>
                         </div>
@@ -115,7 +115,7 @@
                     </div>
                     <div class="flex flex-col gap-[2px]">
                         <h3 class="font-semibold">{{ $city->name }}</h3>
-                        <p class="text-sm text-ngekos-grey">1,304 Kos</p>
+                        <p class="text-sm text-ngekos-grey">{{ $city->boardingHouses->count()}} Kos</p>
                     </div>
                 </div>
             </a>
@@ -155,7 +155,7 @@
                             <p class="text-sm text-ngekos-grey">4 People</p>
                         </div>
                         <hr class="border-[#F1F2F6]">
-                        <p class="font-semibold text-lg text-ngekos-orange">Rp {{ $house->price }}<span
+                        <p class="font-semibold text-lg text-ngekos-orange"> Rp {{ number_format($house->price, 0, ',', '.') }}<span
                                 class="text-sm text-ngekos-grey font-normal">/bulan</span></p>
                     </div>
                 </div>
