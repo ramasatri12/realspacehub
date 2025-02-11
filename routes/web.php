@@ -17,6 +17,11 @@ Route::get('/kos/{slug}/rooms', [BoardingHouseController::class, 'rooms'])->name
 
 
 Route::get('/check-booking', [BookingController::class, 'check'])->name('check-booking');
+Route::get('/kost/booking/{slug}', [BookingController::class, 'booking'])->name('booking');
+Route::get('/kost/booking/{slug}/information', [BookingController::class, 'information'])->name('booking.information');
+Route::post('/kost/booking/{slug}/information/save', [BookingController::class, 'saveInformation'])->name('booking.saveInformation');
+
+
 
 Route::get('/category/{slug}', [CategoryController::class, 'show'])->name('category-show');
 
