@@ -12,6 +12,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/find', [BoardingHouseController::class, 'findHouse'])->name('find-house');
 Route::get('/find-results', [BoardingHouseController::class, 'findResults'])->name('find-results');
 Route::get('/kos/{slug}', [BoardingHouseController::class, 'show'])->name('kost.show');
+Route::get('/kos/{slug}/rooms', [BoardingHouseController::class, 'rooms'])->name('kost.rooms');
 
 
 
