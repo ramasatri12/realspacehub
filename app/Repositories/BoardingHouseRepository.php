@@ -47,9 +47,9 @@ class BoardingHouseRepository implements BoardingHouseRepositoryInterface {
     }
 
     public function getBoardingHouseBySlug($slug) {
-        return BoardingHouse::where('slug', $slug)->first();
+        return BoardingHouse::with('testimonials')->where('slug', $slug)->first();
     }
-
+    
 
 }
 
