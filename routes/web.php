@@ -21,6 +21,7 @@ Route::get('/kost/booking/{slug}', [BookingController::class, 'booking'])->name(
 Route::get('/kost/booking/{slug}/information', [BookingController::class, 'information'])->name('booking.information');
 Route::post('/kost/booking/{slug}/information/save', [BookingController::class, 'saveInformation'])->name('booking.saveInformation');
 Route::get('/kost/booking/{slug}/checkout', [BookingController::class, 'checkout'])->name('booking.checkout');
+Route::post('/kost/booking/{slug}/payment', [BookingController::class, 'payment'])->name('booking.payment');
 
 
 

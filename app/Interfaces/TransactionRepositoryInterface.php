@@ -7,6 +7,9 @@ interface TransactionRepositoryInterface {
 
     public function saveTransactionDataToSession($data);
 
+    public function saveTransaction($data);
+
+
 }
 
 
