@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CustomerInformationStoreRequest;
 use Illuminate\Http\Request;
 use App\Interfaces\BoardingHouseRepositoryInterface;
 use App\Interfaces\TransactionRepositoryInterface;
@@ -30,13 +31,29 @@ class BookingController extends Controller
 
     public function information($slug) {
         $transaction = $this->transactionRepository->getTransactionDataFromSession();
-        dd($transaction); // Debug pertama
         $boardingHouse = $this->boardingHouseRepository->getBoardingHouseBySlug($slug);
         $room = $this->boardingHouseRepository->getBoardingHouseRoomById($transaction['room_id']);
 
 
-        return view('page.booking.information', compact('transaction', 'boardingHouse', 'room'));
+        return view('pages.booking.information', compact('transaction', 'boardingHouse', 'room'));
     }
+
+    public function saveInformation(CustomerInformationStoreRequest $request, $slug) {
+        $data = $request->validated();
+
+        $this->transactionRepository->saveTransactionDataToSession($data);
+
+        return redirect()->route('booking.checkout', $slug);
+    }
+
+    public function checkout($slug) {
+        $transaction = $this->transactionRepository->getTransactionDataFromSession();
+        $boardingHouse = $this->boardingHouseRepository->getBoardingHouseBySlug($slug);
+        $room = $this->boardingHouseRepository->getBoardingHouseRoomById($transaction['room_id']);
+
+        return view('pages.booking.checkout', compact('transaction', 'boardingHouse', 'room'));
+    }
+
 
     public function check() {
         return view('pages.check-booking');
