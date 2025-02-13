@@ -34,10 +34,7 @@ class TransactionResource extends Resource
                     'down_payment' => 'Down Payment',
                     'full_payment' => 'Full Payment',
                 ])->required(),
-                Forms\Components\Select::make('payment_status')->options([
-                    'paid' => 'Paid',
-                    'pending' => 'Pending',
-                ])->required(),
+                Forms\Components\TextInput::make('payment_status')->required(),
                 Forms\Components\DatePicker::make('start_date')->required(),
                 Forms\Components\TextInput::make('duration')->numeric()->required(),
                 Forms\Components\TextInput::make('total_amount')->prefix('IDR')->numeric()->required(),

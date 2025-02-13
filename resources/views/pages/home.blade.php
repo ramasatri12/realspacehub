@@ -164,4 +164,6 @@
 
         </div>
     </section>
+
+    @include('includes.navigation')
 @endsection

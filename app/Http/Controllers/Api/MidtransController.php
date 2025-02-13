@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Transaction;
+use Twilio\Rest\Client;
 
 class MidtransController extends Controller
 {
@@ -25,6 +26,20 @@ class MidtransController extends Controller
 
         }
 
+        $sid    = "ACa337e86ecf9d695afff1525096009ab5";
+        $token  = "3dd0cceb605d566c876ba97142fc3ec3";
+        $twilio = new Client($sid, $token);
+
+        
+        $messages = 
+        "Halo, " . $transaction->name . "!" . PHP_EOL . PHP_EOL .
+        "Kami telah menerima pembayaran Anda dengan kode booking: " . $transaction->code . "." . PHP_EOL . 
+        "Anda bisa datang ke kos: " . $transaction->boardingHouse->name . PHP_EOL .
+        "Alamat: " . $transaction->boardingHouse->address . PHP_EOL . 
+        "Mulai tanggal: " . date('d-M-Y', strtotime($transaction->start_date)) . PHP_EOL . PHP_EOL .
+        "Terimkasih atas kepercayaan Anda";
+
+
         switch($transactionStatus) {
             case 'capture':
                 if ($request->payment_type == 'credit_card') {
@@ -38,6 +53,13 @@ class MidtransController extends Controller
                 break;
             case 'settlement': 
                 $transaction->update(['payment_status' => 'success']);
+                $twilio->messages
+                ->create("whatsapp:+" . $transaction->phone_number, // to
+                    array(
+                    "from" => "whatsapp:+14155238886",
+                    "body" => "Your Message"
+                    )
+                );
                 break;
             case 'pending':
                 $transaction->update(['payment_status' => 'pending']);
