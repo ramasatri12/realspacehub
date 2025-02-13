@@ -23,6 +23,7 @@ Route::post('/kost/booking/{slug}/information/save', [BookingController::class, 
 Route::get('/kost/booking/{slug}/checkout', [BookingController::class, 'checkout'])->name('booking.checkout');
 Route::post('/kost/booking/{slug}/payment', [BookingController::class, 'payment'])->name('booking.payment');
 
+Route::get('/booking-success', [BookingController::class, 'success'])->name('booking.success');
 
 
 Route::get('/category/{slug}', [CategoryController::class, 'show'])->name('category-show');
