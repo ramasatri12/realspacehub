@@ -11,7 +11,7 @@ class MidtransController extends Controller
 {
     public function callback(Request $request) {
         $serverKey = config('midtrans.serverKey');
-        $hashedKey = hash('sha512', $request->order_id . $request->status->code . $request->gross_amount . $serverKey);
+        $hashedKey = hash('sha512', $request->order_id . $request->status_code . $request->gross_amount . $serverKey);
 
         if($hashedKey !== $request->signature_key) {
             return response()->json(['message' => 'invalid signature key'], 403);
@@ -42,7 +42,7 @@ class MidtransController extends Controller
 
         switch($transactionStatus) {
             case 'capture':
-                if ($request->payment_type == 'credit_card') {
+                if ($request->payment_type == 'bank_transfer') {
                     if($request->fraud_status == 'challange') {
                         $transaction->update(['payment_status' => 'pending']);
                     } else {
@@ -57,7 +57,7 @@ class MidtransController extends Controller
                 ->create("whatsapp:+" . $transaction->phone_number, // to
                     array(
                     "from" => "whatsapp:+14155238886",
-                    "body" => "Your Message"
+                    "body" => $messages
                     )
                 );
                 break;

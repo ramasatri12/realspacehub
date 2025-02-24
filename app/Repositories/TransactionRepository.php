@@ -37,13 +37,27 @@ class TransactionRepository implements TransactionRepositoryInterface {
         $data['transaction_date'] = now();
 
         $total = $this->calculateTotalAmount($room->price_per_month, $data['duration']);
-        $data['total_amount'] = $this->calculatePaymentAmount($total, $data['payment_method']);
+        $data['total_amount'] = intval($this->calculatePaymentAmount($total, $data['payment_method']));
 
         return $data;
     }
 
     private function generateTransactionCode() {
-        return 'RMZKZ' . rand(100000, 99999);
+        $characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $numbers = '0123456789';
+        $randomString = '';
+        
+        // Generate random letters
+        for ($i = 0; $i < 3; $i++) {
+            $randomString .= $characters[rand(0, strlen($characters) - 1)];
+        }
+        
+        // Generate random numbers
+        for ($i = 0; $i < 4; $i++) {
+            $randomString .= $numbers[rand(0, strlen($numbers) - 1)];
+        }
+    
+        return 'RSH' . $randomString;
     }
 
     private function calculateTotalAmount($pricePerMonth, $duration) {
