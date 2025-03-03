@@ -123,6 +123,8 @@
                             </div>
                             {{-- Debug URL output --}}
                             {{ dd(asset('storage/' . $testi->photo)) }}
+                            {{ dd($testi->photo) }}
+
 
                             <div>
                                 <p class="font-semibold">{{ $testi->name }}</p>
