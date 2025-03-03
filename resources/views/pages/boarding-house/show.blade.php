@@ -122,7 +122,7 @@
                                     alt="icon">
                             </div>
                             {{-- Debug URL output --}}
-                            {{ dd($testi->photo) }}
+                            {{ dd($testi) }}
 
 
                             <div>
