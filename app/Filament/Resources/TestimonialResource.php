@@ -27,7 +27,7 @@ class TestimonialResource extends Resource
                 Forms\Components\FileUpload::make('photo')->image()->directory('testimonials')->required()->columnSpan(2),
                 Forms\Components\TextInput::make('name')->required(),
                 Forms\Components\TextInput::make('rating')->minValue(1)->maxValue(5)->required(),
-                Forms\Components\TextArea::make('content')->required()->columnSpan(2),
+                Forms\Components\Textarea::make('content')->required()->columnSpan(2),
 
 
             ]);
