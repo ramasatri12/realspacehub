@@ -121,6 +121,9 @@
                                 <img src="{{ asset('storage/' . $testi->photo) }}" class="w-full h-full object-cover"
                                     alt="icon">
                             </div>
+                            {{-- Debug URL output --}}
+                            {{ dd(asset('storage/' . $testi->photo)) }}
+
                             <div>
                                 <p class="font-semibold">{{ $testi->name }}</p>
                                 <p class="mt-[2px] text-sm text-ngekos-grey">{{ $testi->created_at }}</p>
