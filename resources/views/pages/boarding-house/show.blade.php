@@ -112,6 +112,9 @@
             </div>
             <div id="Testimonials-Tab" class="tab-content flex-col gap-5 hidden">
                 <div class="flex flex-col gap-4">
+                    {{ dd($details->testimonials) }}
+                    {{ dd($details->testimonials->photo) }}
+
                     @foreach($details->testimonials as $testi)
                     <div
                         class="testi-card flex flex-col rounded-[22px] border border-[#F1F2F6] p-4 gap-3 bg-white hover:border-[#91BF77] transition-all duration-300">
@@ -121,8 +124,6 @@
                                 <img src="{{ asset('storage/' . $testi->photo) }}" class="w-full h-full object-cover"
                                     alt="icon">
                             </div>
-                            {{-- Debug URL output --}}
-                            {{ dd($testi) }}
 
 
                             <div>
