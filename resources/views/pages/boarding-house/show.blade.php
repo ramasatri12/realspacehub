@@ -139,12 +139,38 @@
                     @endforeach
                 </div>
             </div>
-            <div id="Rules-Tab" class="tab-content flex-col gap-5 hidden">Lorem ipsum dolor sit amet consectetur
-                adipisicing elit. Porro, vitae.</div>
-            <div id="Contact-Tab" class="tab-content flex-col gap-5 hidden">Lorem ipsum dolor sit amet consectetur
-                adipisicing elit. Porro, vitae.</div>
-            <div id="Rewards-Tab" class="tab-content flex-col gap-5 hidden">Lorem ipsum dolor sit amet consectetur
-                adipisicing elit. Porro, vitae.</div>
+            
+            <div id="Rules-Tab" class="tab-content flex-col gap-5 hidden">
+                <h2 class="font-bold text-lg">Rules</h2>
+                <ul class="list-disc pl-5 space-y-2 text-ngekos-grey">
+                    <li>No smoking inside the rooms</li>
+                    <li>Pets are not allowed</li>
+                    <li>Visitors are allowed only until 8:00 PM</li>
+                </ul>
+            </div>
+            
+            <div id="Contact-Tab" class="tab-content flex-col gap-5 hidden">
+                <h2 class="font-bold text-lg">Contact</h2>
+                <p class="text-ngekos-grey">For any inquiries, please reach out to us:</p>
+                <ul class="list-none space-y-2">
+                    <li><strong>Phone:</strong> +62 812-3456-7890</li>
+                    <li><strong>Email:</strong> contact@ngekos.com</li>
+                    <li><strong>Address:</strong> Jl. Kos Nyaman No. 123, Jakarta, Indonesia</li>
+                </ul>
+            </div>
+            
+            <div id="Rewards-Tab" class="tab-content flex-col gap-5 hidden">
+                <h2 class="font-bold text-lg">Rewards</h2>
+                <p class="text-ngekos-grey">Earn rewards by staying longer!</p>
+                <ul class="list-disc pl-5 space-y-2 text-ngekos-grey">
+                    <li>Stay 3 months and get 5% discount on the next payment</li>
+                    <li>Refer a friend and earn IDR 200,000 cashback</li>
+                    <li>Stay 6 months and receive a free room cleaning service</li>
+                    <li>Exclusive access to community events and gatherings</li>
+                </ul>
+            </div>
+                
+
         </div>
     </main>
     <div id="BottomNav" class="relative flex w-full h-[138px] shrink-0">
