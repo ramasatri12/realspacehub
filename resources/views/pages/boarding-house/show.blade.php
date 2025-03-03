@@ -122,7 +122,6 @@
                                     alt="icon">
                             </div>
                             {{-- Debug URL output --}}
-                            {{ dd(asset('storage/' . $testi->photo)) }}
                             {{ dd($testi->photo) }}
 
 
